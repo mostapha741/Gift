@@ -117,7 +117,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 </main>
 <div id="zoom" role="dialog" aria-label="صورة مكبرة"><img alt=""><button class="x" aria-label="إغلاق">×</button><button class="prev" aria-label="الصورة السابقة">›</button><button class="next" aria-label="الصورة التالية">‹</button></div>
 <button id="mini" aria-label="تشغيل الأغنية"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span></button>
-<div id="final"><div id="sparks" aria-hidden="true"></div><p id="wishmsg" class="later">«يمكن أمنيتك تكون سر بينك وبين نفسك، بس أنا ليا أمنية واحدة... إننا نفضل نختار بعض، مهما السنين اتغيرت ❤️»</p><div class="big later">كل سنة وإنتِ<br>اختياري الحلو ❤️</div><div class="later" dir="ltr">Tefa&amp;Jyjy · 2027</div><button id="back" class="later">ارجعي للصور</button></div>
+<div id="final"><div id="sparks" aria-hidden="true"></div><p id="wishmsg" class="later">«يمكن أمنيتك تكون سر بينك وبين نفسك، بس أنا ليا أمنية واحدة... إننا نفضل نختار بعض، مهما السنين اتغيرت ❤️»</p><div class="big later">كل سنة وإنتِ<br>اختياري الحلو ❤️</div><p id="love" class="later">بحبك يا ست البنات، وهتفضلي دايمًا في عيني أحلى وأجمل بنت، مش بس اللي شافتها عيني، دي اللي اختارها قلبي من بين كل الناس. ❤️</p><div class="later" dir="ltr">Tefa&amp;Jyjy · 2027</div><button id="back" class="later">ارجعي للصور</button></div>
 
 <style>
 body{min-height:100dvh;-webkit-tap-highlight-color:transparent}
@@ -215,6 +215,7 @@ button{box-shadow:0 4px 0 #7a2942}
 .finale .quote{font-size:30px;color:var(--cream);text-shadow:0 0 30px #e88fa8aa}
 .paper p,#wishmsg{font-family:Amiri,serif!important}
 .paper{background:#f5eadc}
+#final #love{max-width:420px;font:400 22px/2 Amiri,serif;color:var(--cream)}
 </style>
 <script>
 const $=id=>document.getElementById(id), N=27, pad=i=>String(i).padStart(2,'0');
@@ -277,7 +278,7 @@ $('form').onsubmit=e=>{e.preventDefault();if(opened)return;
 const later=[...document.querySelectorAll('.later')];let timers=[];
 for(let k=0;k<22;k++){const e=document.createElement('i');e.textContent=k%3?'✦':'♥';e.style.cssText=`left:${(k*43)%96+2}%;top:${(k*29)%94+2}%;font-size:${10+k%4*4}px;animation-delay:${k%7*.4}s`;$('sparks').append(e)}
 $('wish').onclick=()=>{$('wish').disabled=true;$('final').style.display='flex';document.body.style.overflow='hidden';
- timers=[[0,200],[1,5200],[2,6400],[3,7200]].map(([k,t])=>setTimeout(()=>{later[k].classList.add('in');if(k===1)boom()},t))};
+ timers=[[0,200],[1,5200],[2,7000],[3,8400],[4,9200]].map(([k,t])=>setTimeout(()=>{later[k].classList.add('in');if(k===1)boom()},t))};
 $('back').onclick=()=>{timers.forEach(clearTimeout);later.forEach(e=>e.classList.remove('in'));$('final').style.display='none';document.body.style.overflow='';$('wish').disabled=false;$('album').scrollIntoView()};
 </script>
 </body>
