@@ -112,7 +112,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 #final{position:fixed;inset:0;z-index:25;background:radial-gradient(circle,var(--bg),#2e0612);display:none;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:24px}
 #final .big{font-size:clamp(40px,11vw,76px);line-height:1.5}
 </style>
-<p class="quote special" id="last">«دي مش نهاية سنة ولا نهاية حكاية.. دي مجرد صور من أول فصول حكاية لسه نفسي أعيش منها كتير معاكي.»</p>
+
 <section id="end"><div class="big">2027</div><p>قبل ما تقفلي.. غمضي عينك واتمني أمنية</p><button id="wish">اتمني أمنية ✨</button></section>
 </main>
 <div id="zoom" role="dialog" aria-label="صورة مكبرة"><img alt=""><button class="x" aria-label="إغلاق">×</button><button class="prev" aria-label="الصورة السابقة">›</button><button class="next" aria-label="الصورة التالية">‹</button></div>
@@ -141,7 +141,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 /* quotes */
 .quote{align-self:center;max-width:390px;padding:26px 8px;font-size:21px;line-height:2;font-weight:600;color:var(--cream);opacity:0;transform:translateY(22px);transition:opacity 1.4s,transform 1.4s}
 .quote:before{content:"♥";display:block;color:var(--gold);font-size:18px;margin-bottom:6px}
-.quote.in{opacity:1;transform:none}
+.scene{min-height:82vh;min-height:82svh;display:flex;align-items:center;justify-content:center}
+.scene.in .quote{opacity:1;transform:none}
 .quote.special{color:var(--gold);font-size:23px;padding-block:14px}
 #last{width:min(90vw,420px);margin:60px auto 0}
 /* photos */
@@ -193,12 +194,13 @@ addEventListener('keydown',e=>{if(!zoom.classList.contains('open'))return;if(e.k
 // tree rows: [y%, count, half-width%]
 let n=1;[[25,2,7],[36,3,13],[47,4,21],[58,5,28],[69,6,35],[79,7,41]].forEach(([y,c,w])=>{for(let k=0;k<c;k++,n++){const b=document.createElement('button'),id=n;b.style.left=(50-w+2*w*k/(c-1)-5.25)+'%';b.style.top=(y+(k%2))+'%';b.style.animationDelay=-(id%7)/3+'s';b.innerHTML=`<img src="thumb/${pad(id)}.jpg" alt="صورة ${id}">`;b.onclick=()=>show(id);$('tree').append(b)}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in','on');io.unobserve(e.target)}}),{threshold:.15});
-const Q=["مش كل صورة بتتحكي بالكلام، في صور مجرد ما بشوفها برجع أعيش اللحظة من أول وجديد.", "الغريب إن الأيام بتعدّي، بس في لحظات بتفضل واقفة جوايا كأنها لسه حاصلة امبارح.", "مكنتش أعرف إن تفاصيل صغيرة بالشكل ده ممكن تبقى غالية أوي.", "كل مرة بنعيش فيها ذكرى جديدة، بتأكد إن اللي جاي يستاهل نستناه.", "أنا مش بحب الصور عشان شكلها، أنا بحبها عشان إنتِ فيها.", "لسه قدامنا صور كتير، وضحك أكتر، وحكايات لسه متحكتش.", "يمكن دي مجرد لحظة في يوم عادي، بس بالنسبالي كانت واحدة من أحلى تفاصيله.", "أجمل حاجة في حكايتنا إنها لسه بتتكتب، ولسه عندنا صفحات كتير.", "مش عارف السنين الجاية هتشيلنا لفين، بس عارف إني عايز أشوفها وإنتِ فيها.", "من وسط كل اختيارات الحياة، وجودك كان الاختيار اللي مبحبش أتخيل بدونه."],S=["ولو رجع بيا الزمن، هختار أعيش كل لحظة من دول تاني.", "السنة دي مكنتش مجرد أيام عدّت، دي كانت بداية حكاية نفسي تطول."],D=[[1240, 1372], [1240, 1021], [811, 1754], [1240, 746], [1086, 1448], [1086, 1448], [899, 1599], [719, 1280], [809, 1754], [1137, 1383], [941, 1672], [810, 1754], [809, 1754], [809, 1754], [809, 1754], [809, 1754], [809, 1754], [720, 1280], [1027, 1754], [982, 1754], [640, 1337], [864, 1152], [469, 986], [937, 1679], [1008, 1754], [1163, 1754], [1144, 1754]],G=[3,3,2,3,2,3,2,3,2,2,2];
-const quote=(t,c)=>{const p=document.createElement('p');p.className='quote'+(c||'');p.textContent='«'+t+'»';$('grid').append(p);io.observe(p)};
-let i=1;G.forEach((count,g)=>{if(g<Q.length)quote(Q[g]);else S.forEach(t=>quote(t,' special'));
+const STORY=["مش كل صورة بتتحكي بالكلام، في صور مجرد ما بشوفها برجع أعيش اللحظة من أول وجديد.", "مكنتش أعرف إن تفاصيل صغيرة بالشكل ده ممكن تبقى غالية أوي.", "الغريب إن الأيام بتعدّي، بس في لحظات بتفضل واقفة جوايا كأنها لسه حاصلة امبارح.", "أنا مش بحب الصور عشان شكلها، أنا بحبها عشان إنتِ فيها.", "ولو رجع بيا الزمن، هختار أعيش كل لحظة من دول تاني.", "السنة دي مكنتش مجرد أيام عدّت، دي كانت بداية حكاية نفسي تطول.", "أجمل حاجة في حكايتنا إنها لسه بتتكتب، ولسه عندنا صفحات كتير.", "دي مش نهاية سنة ولا نهاية حكاية.. دي مجرد صور من أول فصول حكاية لسه نفسي أعيش منها كتير معاكي.", "من وسط كل اختيارات الحياة، وجودك كان الاختيار اللي مبحبش أتخيل بدونه."],D=[[1240, 1372], [1240, 1021], [811, 1754], [1240, 746], [1086, 1448], [1086, 1448], [899, 1599], [719, 1280], [809, 1754], [1137, 1383], [941, 1672], [810, 1754], [809, 1754], [809, 1754], [809, 1754], [809, 1754], [809, 1754], [720, 1280], [1027, 1754], [982, 1754], [640, 1337], [864, 1152], [469, 986], [937, 1679], [1008, 1754], [1163, 1754], [1144, 1754]],G=[3, 4, 3, 4, 3, 4, 3, 3];
+const qo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.intersectionRatio>=.55)),{threshold:[0,.55]});
+const quote=k=>{const s=document.createElement('section'),p=document.createElement('p');s.className='scene';p.className='quote'+(k===STORY.length-1?' special':'');p.textContent='«'+STORY[k]+'»';s.append(p);$('grid').append(s);qo.observe(s)};
+let i=1;G.forEach((count,g)=>{quote(g);
  for(let k=0;k<count;k++,i++){const id=i,b=document.createElement('button');b.className='photo';b.style.setProperty('--r',(id%2?3:-3)+'deg');b.style.setProperty('--a',id%2?'flex-start':'flex-end');
  b.innerHTML=`<img loading="lazy" decoding="async" width="${D[id-1][0]}" height="${D[id-1][1]}" alt="صورة ${id}">`;const m=b.firstChild;m.onload=()=>m.classList.add('ok');m.src=src(id);b.onclick=()=>show(id);$('grid').append(b);io.observe(b)}});
-io.observe($('last'));
+quote(STORY.length-1);
 // letter: words fade in one by one
 const letter=document.querySelector('.paper p');letter.innerHTML=letter.textContent.split(' ').map((w,k)=>`<span class="w" style="transition-delay:${(k*.14).toFixed(2)}s">${w}</span>`).join(' ');io.observe(document.querySelector('.paper'));
 for(let k=0;k<14;k++){const e=document.createElement('i');e.textContent='♥';e.style.cssText=`left:${(k*37)%100}%;font-size:${12+k%4*5}px;animation-duration:${9+k%5*2}s;animation-delay:${-k*1.3}s`;$('hearts').append(e)}
