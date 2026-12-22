@@ -216,6 +216,8 @@ button{box-shadow:0 4px 0 #7a2942}
 .paper p,#wishmsg{font-family:Amiri,serif!important}
 .paper{background:#f5eadc}
 #final #love{max-width:420px;font:400 22px/2 Amiri,serif;color:var(--cream)}
+/* nothing behind the lock screen can show while the iPhone keyboard is open */
+body.locked main{visibility:hidden}
 </style>
 <script>
 const $=id=>document.getElementById(id), N=27, pad=i=>String(i).padStart(2,'0');
