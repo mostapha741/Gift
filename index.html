@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>❤️❤️My Everything</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>❤️❤️My Everything</title><meta name="robots" content="noindex">
 <meta name="claude:search" content="An interactive New Year gift page with a locked festive door, a tree of photos, a letter, a song player and a photo album.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Lalezar&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lalezar&display=swap">
 <style>
 :root{--bg:#6e1630;--deep:#4d0d20;--gold:#ffdf8a;--cream:#fbf0d6;--red:#d8392f;--ink:#5a1226}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -177,30 +177,79 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #sparks i{position:absolute;font-style:normal;color:var(--gold);opacity:0;animation:twinkle 3s ease-in-out infinite}
 @keyframes twinkle{50%{opacity:.75;transform:scale(1.3) translateY(-8px)}}
 </style>
+<style>
+/* theme: black, rose, beige */
+:root{--bg:#3b1626;--deep:#0e070a;--gold:#f4cfc0;--cream:#f5eadc;--red:#bd4a6c;--ink:#4a1829}
+body{background:radial-gradient(circle at 50% 25%,var(--bg),var(--deep) 75%) fixed}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 30%,#e88fa826,transparent 32%),radial-gradient(circle at 82% 72%,#f4cfc01c,transparent 30%);animation:glow 12s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate3d(3%,-3%,0) scale(1.08)}}
+.door{background:linear-gradient(90deg,#7d1f3c,#b8405f 50%,#7d1f3c);border-color:#e3b29a}
+button{box-shadow:0 4px 0 #7a2942}
+#grid{width:min(92vw,520px);gap:0;align-items:stretch}
+.chapter{min-height:72vh;min-height:72svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(closest-side,#e88fa822,transparent)}
+.chapter>*{opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s}
+.chapter.in>*{opacity:1;transform:none}
+.chapter .no{font:italic 500 20px 'Cormorant Garamond',serif;color:#e8a5b8;letter-spacing:3px}
+.chapter h3{font:500 clamp(36px,11vw,54px)/1.15 'Cormorant Garamond',serif;color:var(--cream)}
+.chapter .rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transition-delay:.4s}
+.chapter p{font:400 19px/1.9 Amiri,serif;color:var(--gold);transition-delay:.7s}
+.scene{min-height:62vh;min-height:62svh}
+.quote,.quote.special{font-family:Amiri,serif;font-weight:400;font-size:25px}
+.quote.special{font-size:27px}
+.date b{display:block;font:500 46px 'Cormorant Garamond',serif;color:var(--gold);text-shadow:0 0 28px #e88fa899}
+.memory{margin:0 auto 76px;width:min(100%,430px);background:var(--cream);color:var(--ink);border-radius:14px;padding:10px 10px 18px;box-shadow:0 18px 44px #000a,0 0 40px #e88fa81f;opacity:0;transform:translateY(36px);transition:opacity 1.1s,transform 1.1s}
+.memory.in{opacity:1;transform:none}
+#grid .memory button{display:block;width:100%;padding:0;margin:0;background:none;border-radius:8px;box-shadow:none;opacity:1;transform:none;overflow:hidden}
+#grid .memory img{width:100%;height:auto;border-radius:8px;background:#1a0d12}
+.memory figcaption{font:400 20px/1.85 Amiri,serif;padding:14px 8px 0}
+.memory h4{font:italic 500 28px 'Cormorant Garamond',Amiri,serif;padding:8px 4px 14px}
+.memory.big h4[dir=auto]:dir(rtl){font:700 24px Amiri,serif}
+.ifs{margin:0 0 70px;display:grid;gap:12px}
+.ifs h4{font:700 30px Amiri,serif;color:var(--gold);margin-bottom:8px}
+.ifs .card{display:grid;grid-template-columns:52px 1fr;text-align:right;align-items:center;padding:12px 14px;border:1px solid #f4cfc040;border-radius:14px;background:#ffffff0a;opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s}
+.ifs .card.in{opacity:1;transform:none}
+.ifs span{grid-row:span 2;font-size:28px;text-align:center}
+.ifs small{color:#e8a5b8;font-size:13px}
+.ifs p{font:400 19px/1.7 Amiri,serif}
+.finale{min-height:88vh;min-height:88svh}
+.finale .quote{font-size:30px;color:var(--cream);text-shadow:0 0 30px #e88fa8aa}
+.paper p,#wishmsg{font-family:Amiri,serif!important}
+.paper{background:#f5eadc}
+</style>
 <script>
 const $=id=>document.getElementById(id), N=27, pad=i=>String(i).padStart(2,'0');
 for(let i=0;i<34;i++){const e=document.createElement('i');let x,y;
  if(i<18){const a=Math.PI*(1-i/17);x=50+50*Math.cos(a);y=33.3-33.3*Math.sin(a)}else{const k=i-18;x=k%2?100:0;y=40+Math.floor(k/2)*8}
  e.style.left=x+'%';e.style.top=y+'%';$('garland').append(e)}
-const zoom=$('zoom'),big=zoom.querySelector('img'),src=i=>'img/'+pad(i)+'.jpg';let cur=1,swap;
-const show=i=>{cur=i;big.src=src(i);big.alt='صورة '+i;big.style.opacity=1;zoom.classList.add('open');document.body.style.overflow='hidden'};
+const zoom=$('zoom'),big=zoom.querySelector('img'),src=n=>'img/'+n+'.jpg';let cur,swap,ORDER=[];
+const show=i=>{cur=i;big.src=src(i);big.alt='صورة من حكايتنا';big.style.opacity=1;zoom.classList.add('open');document.body.style.overflow='hidden'};
 const shut=()=>{zoom.classList.remove('open');document.body.style.overflow=''};
-const step=d=>{cur=(cur-1+d+N)%N+1;big.style.opacity=0;clearTimeout(swap);swap=setTimeout(()=>{big.onload=()=>big.style.opacity=1;show(cur);big.style.opacity=0;if(big.complete)big.style.opacity=1},250)};
+const step=d=>{cur=ORDER[(ORDER.indexOf(cur)+d+ORDER.length)%ORDER.length];big.style.opacity=0;clearTimeout(swap);swap=setTimeout(()=>{big.onload=()=>big.style.opacity=1;show(cur);big.style.opacity=0;if(big.complete)big.style.opacity=1},250)};
 zoom.onclick=e=>{if(e.target===zoom||e.target.classList.contains('x'))shut()};
 zoom.querySelector('.prev').onclick=()=>step(-1);zoom.querySelector('.next').onclick=()=>step(1);
 let sx=null;zoom.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 zoom.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)step(d>0?1:-1)});
 addEventListener('keydown',e=>{if(!zoom.classList.contains('open'))return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
 // tree rows: [y%, count, half-width%]
-let n=1;[[25,2,7],[36,3,13],[47,4,21],[58,5,28],[69,6,35],[79,7,41]].forEach(([y,c,w])=>{for(let k=0;k<c;k++,n++){const b=document.createElement('button'),id=n;b.style.left=(50-w+2*w*k/(c-1)-5.25)+'%';b.style.top=(y+(k%2))+'%';b.style.animationDelay=-(id%7)/3+'s';b.innerHTML=`<img src="thumb/${pad(id)}.jpg" alt="صورة ${id}">`;b.onclick=()=>show(id);$('tree').append(b)}});
+const TREE=['child',...Array.from({length:N},(_,i)=>pad(i+1)),'grad','blue','shirt','key1','key2','wallet'];let n=0;[[25,3,13],[36,4,17],[47,5,23],[58,6,30],[69,7,36],[79,9,42]].forEach(([y,c,w])=>{for(let k=0;k<c;k++,n++){const b=document.createElement('button'),id=TREE[n];b.style.left=(50-w+2*w*k/(c-1)-5.25)+'%';b.style.top=(y+(k%2))+'%';b.style.animationDelay=-(n%7)/3+'s';b.innerHTML=`<img src="thumb/${id}.jpg" alt="صورة على الشجرة">`;b.onclick=()=>show(id);$('tree').append(b)}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in','on');io.unobserve(e.target)}}),{threshold:.15});
-const STORY=["مش كل صورة بتتحكي بالكلام، في صور مجرد ما بشوفها برجع أعيش اللحظة من أول وجديد.", "مكنتش أعرف إن تفاصيل صغيرة بالشكل ده ممكن تبقى غالية أوي.", "الغريب إن الأيام بتعدّي، بس في لحظات بتفضل واقفة جوايا كأنها لسه حاصلة امبارح.", "أنا مش بحب الصور عشان شكلها، أنا بحبها عشان إنتِ فيها.", "ولو رجع بيا الزمن، هختار أعيش كل لحظة من دول تاني.", "السنة دي مكنتش مجرد أيام عدّت، دي كانت بداية حكاية نفسي تطول.", "أجمل حاجة في حكايتنا إنها لسه بتتكتب، ولسه عندنا صفحات كتير.", "دي مش نهاية سنة ولا نهاية حكاية.. دي مجرد صور من أول فصول حكاية لسه نفسي أعيش منها كتير معاكي.", "من وسط كل اختيارات الحياة، وجودك كان الاختيار اللي مبحبش أتخيل بدونه."],D=[[1240, 1372], [1240, 1021], [811, 1754], [1240, 746], [1086, 1448], [1086, 1448], [899, 1599], [719, 1280], [809, 1754], [1137, 1383], [941, 1672], [810, 1754], [809, 1754], [809, 1754], [809, 1754], [809, 1754], [809, 1754], [720, 1280], [1027, 1754], [982, 1754], [640, 1337], [864, 1152], [469, 986], [937, 1679], [1008, 1754], [1163, 1754], [1144, 1754]],G=[3, 4, 3, 4, 3, 4, 3, 3];
-const qo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.intersectionRatio>=.55)),{threshold:[0,.55]});
-const quote=k=>{const s=document.createElement('section'),p=document.createElement('p');s.className='scene';p.className='quote'+(k===STORY.length-1?' special':'');p.textContent='«'+STORY[k]+'»';s.append(p);$('grid').append(s);qo.observe(s)};
-let i=1;G.forEach((count,g)=>{quote(g);
- for(let k=0;k<count;k++,i++){const id=i,b=document.createElement('button');b.className='photo';b.style.setProperty('--r',(id%2?3:-3)+'deg');b.style.setProperty('--a',id%2?'flex-start':'flex-end');
- b.innerHTML=`<img loading="lazy" decoding="async" width="${D[id-1][0]}" height="${D[id-1][1]}" alt="صورة ${id}">`;const m=b.firstChild;m.onload=()=>m.classList.add('ok');m.src=src(id);b.onclick=()=>show(id);$('grid').append(b);io.observe(b)}});
-quote(STORY.length-1);
+const STORY=[["ch", "01", "Before We Met", "ذكريات الطفولة.. والبداية اللي مكنّاش نعرفها"], ["ph", "child", "تخيلي إن كل واحد فينا كان عايش طفولته، بيكبر وبيعدّي بأيامه، من غير ما يعرف إن في يوم هيقابل الشخص اللي هيبقى جزء مهم من حكايته. يمكن الصورة دي اتصورت من سنين طويلة، بس اللي يضحك إننا مكناش نعرف إن الأيام مخبّية لينا حكاية تجمعنا.", "Before We Became Us...", 1100, 2305], ["q", "وعدّت السنين.. كل واحد ماشي في طريقه، لحد ما الطريقين اتقابلوا.", false], ["ch", "02", "The Beginning", "\u206626 March 2026\u2069 وبداية الحكاية"], ["date"], ["ph", "09", "قبلها بيومين.. كلام بصراحة، من غير لف ولا دوران.", "", 809, 1754], ["ph", "14", "استخارة، وبعدها استخارة تاني.. وأنا مستني لحد ما قلت: لقد هرمت 😂", "", 809, 1754], ["ph", "02", "التاريخ اتحفر على الجلد.. وقبله كان اتحفر جوايا.", "", 1240, 1021], ["q", "السنة دي مكنتش مجرد أيام عدّت، دي كانت بداية حكاية نفسي تطول.", false], ["ch", "03", "Little Things", "التفاصيل الصغيرة والمحادثات والهزار"], ["ph", "15", "حتى وإنتِ بتبعتيلي فيديو.. لازم أسأل: عندي كام «جيجي» يعني؟", "", 809, 1754], ["ph", "16", "حاجة شفتيها وحسيتيها إشارة.. وجيتي حكيتيهالي.", "", 809, 1754], ["ph", "13", "«ده مين ابن المحظوظة ده؟» 👀 هزارنا اللي ليه طعم لوحده.", "", 809, 1754], ["q", "مكنتش أعرف إن تفاصيل صغيرة بالشكل ده ممكن تبقى غالية أوي.", false], ["ph", "04", "سألت: لو كنتِ فاكهة؟ طلعتي فراولة.. ومن ساعتها وأنا مقتنع 🍓", "", 1240, 746], ["if"], ["ch", "04", "Memories", "الصور والمواقف والذكريات"], ["ph", "05", "النور كان حواليكي في كل حتة.. بس عيني راحت لضحكتك.", "", 1086, 1448], ["ph", "06", "نفس الأسود ونفس الهدوء.. والليل بقى أحلى.", "", 1086, 1448], ["ph", "07", "صورة مراية عادية.. وأنا شايف فيها إسكندرية كلها.", "", 899, 1599], ["ph", "08", "إيدك جنب خدك وضحكة خفيفة.. تفصيلة صغيرة وأنا حافظها.", "", 719, 1280], ["q", "مش كل صورة بتتحكي بالكلام، في صور مجرد ما بشوفها برجع أعيش اللحظة من أول وجديد.", false], ["ph", "10", "السيلفي القريب ده؟ بحس إنك بتبصيلي أنا.", "", 1137, 1383], ["ph", "11", "شياكتك هادية.. من غير ما تحاولي حتى.", "", 941, 1672], ["ph", "12", "كوباية في إيدك وبصة على جنب.. ولحظة عادية بقت غالية.", "", 810, 1754], ["ph", "18", "ألوان وزحمة وسما.. وأول حاجة بتشدني وشك.", "", 720, 1280], ["ph", "19", "الأحمر ده معمول علشانك، ومفيش نقاش.", "", 1027, 1754], ["q", "الغريب إن الأيام بتعدّي، بس في لحظات بتفضل واقفة جوايا كأنها لسه حاصلة امبارح.", false], ["ph", "20", "نور أحمر وكلام مكتوب على جنب الصورة.. وأنا اللي الكلام خلص مني.", "", 982, 1754], ["ph", "21", "لبني وأبيض.. هدوء شبهك بالظبط.", "", 640, 1337], ["ph", "22", "إنتِ والبحر.. ومش عارف مين فيكم أهدى.", "", 864, 1152], ["ph", "23", "حتى في العتمة، ضحكتك منوّرة لوحدها.", "", 469, 986], ["q", "أنا مش بحب الصور عشان شكلها، أنا بحبها عشان إنتِ فيها.", false], ["ph", "24", "الابتسامة اللي في المراية دي.. بتعدي من الشاشة لقلبي.", "", 937, 1679], ["ph", "25", "النضارة نازلة سِنّة، والبصة دي لوحدها حكاية.", "", 1008, 1754], ["ph", "26", "إيدك تحت خدك وباصة بهدوء.. أقعد أتفرج ومزهقش.", "", 1163, 1754], ["ph", "27", "ورد كتير حواليكي.. وبرضه إنتِ أحلى حاجة في الصورة.", "", 1144, 1754], ["ph", "blue", "لبني وورد وبوسة في الهوا.. وأنا وقعت خلاص 😘", "", 900, 1600], ["q", "ولو رجع بيا الزمن، هختار أعيش كل لحظة من دول تاني.", false], ["ch", "05", "Surprises", "الهدايا والمفاجآت"], ["ph", "01", "«بفلوس من أحب» 🫣 الجملة كانت أحلى من الشوكولاتة كلها.", "", 1240, 1372], ["ph", "03", "البوكس.. وفرحتك بيه وصلتني وأنا بقرا كلامك.", "", 811, 1754], ["ph", "17", "وأنا كمان كنت بقولك: استني، عندي ليكي مفاجأة.", "", 809, 1754], ["ph", "grad", "أحلى حاجة في الموضوع مش الهدية نفسها، قد ما هي إنك كنتِ مخططة تفرحيني من قبل ما أعرف أي حاجة. ودي واحدة من التفاصيل اللي بتأكدلي إن الاهتمام الحقيقي بيبان في الحاجات اللي بنعملها من غير ما نستنى مقابل.", "حتى المفاجآت ليها حكاية.", 1284, 506], ["ph", "shirt", "وسط كل الكلام اللي على التيشيرت.. عيني بتروح للأزرق و«TyJy» ♥", "", 1100, 1244], ["ph", "key1", "«Proud of you».. كلمتين محفورين، وبالنسبالي كبار أوي.", "", 1100, 1788], ["ph", "key2", "و«Arch Mostafa» على الوش التاني.. حتى اللقب له طعم تاني.", "", 899, 1599], ["ph", "wallet", "دعوة مكتوبة.. وبقت معايا في كل مكان أروحه.", "", 1100, 1956], ["ch", "06", "To Be Continued", "والمستقبل اللي لسه مستنينا"], ["q", "دي مش نهاية سنة ولا نهاية حكاية.. دي مجرد صور من أول فصول حكاية لسه نفسي أعيش منها كتير معاكي.", false], ["q", "من وسط كل اختيارات الحياة، وجودك كان الاختيار اللي مبحبش أتخيل بدونه.", true], ["finale", "لسه في صور متصورتش، وأماكن مرحنالهاش، وذكريات مستنيانا.. ولسه أجمل فصول الحكاية قدامنا."]];
+ORDER=STORY.filter(s=>s[0]==='ph').map(s=>s[1]);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const qo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.intersectionRatio>=.45)),{threshold:[0,.45]});
+const add=(node,obs)=>{$('grid').append(node);(obs||io).observe(node)};
+STORY.forEach(([type,...d])=>{
+ if(type==='ch'){const s=el('header','chapter');s.id='ch'+d[0];const en=el('h3','',d[1]),ar=el('p','',d[2]);en.dir='ltr';const no=el('span','no','Chapter '+d[0]);no.dir='ltr';s.append(no,en,el('i','rule'),ar);add(s,qo)}
+ else if(type==='date'){const s=el('div','scene date');const p=el('p','quote');p.innerHTML='<b dir="ltr">26 March 2026</b>من هنا بدأت.';s.append(p);add(s,qo)}
+ else if(type==='q'){const s=el('div','scene');s.append(el('p','quote'+(d[1]?' special':''),'«'+d[0]+'»'));add(s,qo)}
+ else if(type==='ph'){const[id,cap,title,w,hh]=d,f=el('figure','memory'+(title?' big':'')),b=el('button','photo'),m=new Image();
+  if(title){const t=el('h4','',title);t.dir='auto';f.append(t)}
+  b.setAttribute('aria-label','كبّري الصورة');m.loading='lazy';m.decoding='async';m.width=w;m.height=hh;m.alt=title||cap;m.onload=()=>m.classList.add('ok');m.src=src(id);b.append(m);b.onclick=()=>show(id);
+  f.append(b,el('figcaption','',cap));add(f)}
+ else if(type==='if'){const s=el('div','ifs');s.append(el('h4','','ولو كنتِ…'));
+  [['👸','أميرة','رابونزل.. رقة ودلع وروح حلوة'],['🌸','فصل','الربيع.. كل حاجة حواليكي بتبقى أجمل'],['🦌','حيوان','غزالة.. هادية، وعينيكي فيها براءة'],['🤍','زهرة','ياسمينة.. هادية وبتسيب أثر'],['🌊','مدينة','إسكندرية.. كل ما أفهمك ألاقي حتة أحلى']].forEach(([i,k,t])=>{const c=el('div','card');c.append(el('span','',i),el('small','','لو كنتِ '+k),el('p','',t));s.append(c);io.observe(c)});$('grid').append(s)}
+ else{const s=el('div','scene finale');s.append(el('p','quote',d[0]));add(s,qo)}
+});
 // letter: words fade in one by one
 const letter=document.querySelector('.paper p');letter.innerHTML=letter.textContent.split(' ').map((w,k)=>`<span class="w" style="transition-delay:${(k*.14).toFixed(2)}s">${w}</span>`).join(' ');io.observe(document.querySelector('.paper'));
 for(let k=0;k<14;k++){const e=document.createElement('i');e.textContent='♥';e.style.cssText=`left:${(k*37)%100}%;font-size:${12+k%4*5}px;animation-duration:${9+k%5*2}s;animation-delay:${-k*1.3}s`;$('hearts').append(e)}
@@ -208,7 +257,7 @@ const song=$('song'),play=$('play'),seek=$('seek');
 play.onclick=()=>song.paused?song.play().catch(()=>{}):song.pause();
 const sync=()=>{const on=!song.paused;play.textContent=on?'❚❚ وقّفي الأغنية':'▶ شغّلي الأغنية';$('state').lastChild.textContent=on?'الأغنية شغالة':'الأغنية واقفة';
  $('state').classList.toggle('playing',on);$('mini').classList.toggle('playing',on);$('mini').setAttribute('aria-label',on?'وقّفي الأغنية':'شغّلي الأغنية')};
-song.onplay=song.onpause=sync;$('mini').onclick=play.onclick;
+song.volume=.7;song.onplay=song.onpause=sync;$('mini').onclick=play.onclick;
 song.ontimeupdate=()=>seek.value=song.currentTime/song.duration*1000||0;
 seek.oninput=()=>{if(song.duration)song.currentTime=seek.value/1000*song.duration};
 const cv=$('fx'),g=cv.getContext('2d');let bits=[];
