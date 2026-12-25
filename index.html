@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>❤️❤️My Everything</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><title>my favourite person ❤️</title><meta name="robots" content="noindex">
 <meta name="claude:search" content="An interactive New Year gift page with a locked festive door, a tree of photos, a letter, a song player and a photo album.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lalezar&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Parisienne&family=Cairo:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Lalezar&display=swap">
 <style>
 :root{--bg:#6e1630;--deep:#4d0d20;--gold:#ffdf8a;--cream:#fbf0d6;--red:#d8392f;--ink:#5a1226}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -45,7 +45,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 <section id="gate">
 <div id="hearts" aria-hidden="true"></div>
 <h1>اكتبي الرقم السري وافتحي باب السنة الجديدة</h1>
-<div class="frame" id="frame"><div class="inside"></div><div class="door"><div class="bells">🔔🎀</div><div class="sign">كل سنة وإنتِ طيبة<b>❤️❤️My Everything</b></div><span class="knob"></span></div><div class="garland" id="garland"></div></div>
+<div class="frame" id="frame"><div class="inside"></div><div class="door"><div class="bells">🔔🎀</div><div class="sign">كل سنة وإنتِ طيبة<b>my favourite person</b></div><span class="knob"></span></div><div class="garland" id="garland"></div></div>
 <form id="form"><input id="pass" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="الرقم السري"><div id="err" role="status"></div><button>افتحي</button></form>
 </section>
 
@@ -107,7 +107,7 @@ document.body.classList.add('waiting');timer=setInterval(tick,250);tick()})();
 .paper h2{color:var(--ink);font-size:36px;margin-bottom:14px}
 .paper p{font-size:19px;line-height:2;font-weight:600}
 </style>
-<section class="paper"><div><h2>كل سنة وإنتِ طيبة</h2><p>مش عارف السنة الجديدة مخبّية لينا إيه، بس عارف إني مبسوط إنك جزء من كل اللي جاي. كان نفسي أبدأ السنة بحاجة أكبر من كده، بس حبيت أديكي حاجة تفضّل معاكي وتفكّرك إنك دايمًا في بالي.. كل سنة وإنتِ اختياري الحلو ❤️</p></div></section>
+<section class="paper letter"><i class="flap" aria-hidden="true"></i><div class="sheet"><span class="holly" aria-hidden="true">🎄</span><h2 dir="ltr">my favourite person</h2><p>سنة جديدة بتبدأ، وبجد عايز أقولك إني مبسوط إننا سوا، وبوجودك دايمًا، ونفضل نعيش مع بعض تفاصيل كتير حلوة، ونعمل ذكريات أحلى من كل اللي فات ❤️</p><p>يمكن مش عارف السنة دي مخبّيالنا إيه، بس عارف إني عايز أعيشها معاكي، وأكون دايمًا سبب في ضحكتك، وأفضل دايمًا معاكي.</p><p>كل سنة وإنتِ أحلى حاجة حصلتلي، وكل سنة وإنتِ أقرب شخص ليا.</p><p>بحبك أوي، ويارب كل السنين الجاية نبدأها دايمًا وإحنا سوا ❤️</p></div><i class="seal" aria-hidden="true">♥</i></section>
 
 <style>
 #player{width:min(80vw,320px);margin:50px auto;background:#faf6ee;color:var(--ink);padding:14px 14px 20px;border-radius:6px;box-shadow:0 14px 30px #0007}
@@ -243,6 +243,14 @@ button{box-shadow:0 4px 0 #7a2942}
 #final #love{max-width:420px;font:400 22px/2 Amiri,serif;color:var(--cream)}
 /* nothing behind the lock screen can show while the iPhone keyboard is open */
 body.locked main{visibility:hidden}
+.paper.letter{position:relative;padding:0 14px 34px;background:linear-gradient(#8d2c49,#6d1f37);border-radius:14px;margin-top:110px}
+.letter .flap{position:absolute;left:0;right:0;bottom:100%;height:70px;background:#7a2540;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.paper.letter>.sheet{position:relative;top:-28px;background:#fbf3e2;border:9px solid transparent;outline:2px dashed #d9c49a;outline-offset:-7px;border-radius:8px;box-shadow:0 10px 30px #0007;padding:26px 18px 30px;opacity:0;transform:translateY(90px);transition:transform 1.4s ease-out,opacity 1s}
+.paper.letter.on>.sheet{opacity:1;transform:none}
+.letter h2{font:400 clamp(30px,9vw,40px)/1.4 Parisienne,cursive;color:#6d1f37;margin-bottom:12px}
+.letter p{font-size:20px;line-height:2.05;font-weight:400;margin-bottom:12px}
+.letter .holly{position:absolute;top:-4px;right:2px;font-size:30px}
+.letter .seal{position:absolute;bottom:10px;left:50%;margin-left:-27px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d65a7b,#8f2444);color:#fbf3e2;font-style:normal;font-size:24px;line-height:54px;box-shadow:0 4px 10px #0008}
 </style>
 <script>
 const $=id=>document.getElementById(id), N=27, pad=i=>String(i).padStart(2,'0');
@@ -279,7 +287,7 @@ STORY.forEach(([type,...d])=>{
  else{const s=el('div','scene finale');s.append(el('p','quote',d[0]));add(s,qo)}
 });
 // letter: words fade in one by one
-const letter=document.querySelector('.paper p');letter.innerHTML=letter.textContent.split(' ').map((w,k)=>`<span class="w" style="transition-delay:${(k*.14).toFixed(2)}s">${w}</span>`).join(' ');io.observe(document.querySelector('.paper'));
+let wk=0;document.querySelectorAll('.paper p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w" style="transition-delay:${(.9+wk++*.08).toFixed(2)}s">${w}</span>`).join(' ')});io.observe(document.querySelector('.paper'));
 for(let k=0;k<14;k++){const e=document.createElement('i');e.textContent='♥';e.style.cssText=`left:${(k*37)%100}%;font-size:${12+k%4*5}px;animation-duration:${9+k%5*2}s;animation-delay:${-k*1.3}s`;$('hearts').append(e)}
 const song=$('song'),play=$('play'),seek=$('seek');
 play.onclick=()=>song.paused?song.play().catch(()=>{}):song.pause();
