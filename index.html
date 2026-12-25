@@ -30,7 +30,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 .knob{position:absolute;left:14px;top:60%;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
 .bells{font-size:52px;margin-top:-10px}
 .sign{background:var(--cream);color:var(--ink);border-radius:10px;padding:6px 14px;font-weight:800;font-size:15px;box-shadow:0 4px 10px #0005;position:relative}
-.sign b{display:block;font-family:Lalezar,cursive;font-weight:400;font-size:22px;direction:ltr}
+.sign b{display:block;font-family:Fav,Parisienne,cursive;font-weight:400;font-size:clamp(13px,3.9vw,18px);white-space:nowrap;direction:ltr}
 .open .door{transform:rotateY(105deg)}
 .garland{position:absolute;inset:-18px -18px 0;pointer-events:none}
 .garland i{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:radial-gradient(circle,#2f7d45 40%,#14482a 70%,transparent 72%)}
@@ -108,9 +108,9 @@ document.body.classList.add('waiting');timer=setInterval(tick,250);tick()})();
 .paper p{font-size:19px;line-height:2;font-weight:600}
 </style>
 <section id="post"><div class="slot" id="slot"><div><div class="paper letter"><div class="sheet"><span class="holly" aria-hidden="true">🎄</span><h2 dir="ltr">my favourite person</h2><p>سنة جديدة بتبدأ، وبجد عايز أقولك إني مبسوط إننا سوا، وبوجودك دايمًا، ونفضل نعيش مع بعض تفاصيل كتير حلوة، ونعمل ذكريات أحلى من كل اللي فات ❤️</p><p>يمكن مش عارف السنة دي مخبّيالنا إيه، بس عارف إني عايز أعيشها معاكي، وأكون دايمًا سبب في ضحكتك، وأفضل دايمًا معاكي.</p><p>كل سنة وإنتِ أحلى حاجة حصلتلي، وكل سنة وإنتِ أقرب شخص ليا.</p><p>بحبك أوي، ويارب كل السنين الجاية نبدأها دايمًا وإحنا سوا ❤️</p></div></div></div></div>
-<button id="env" aria-expanded="false" aria-controls="slot"><span class="back"></span><span class="peek"></span><span class="front"></span><span class="lid"></span>
+<button id="env" aria-expanded="false" aria-controls="slot"><span class="back"></span><span class="peek"></span><span class="front"></span><span class="lid"></span><b class="fav cover" dir="ltr">my favourite person</b>
 <svg class="wax" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 55C10 40 2 29 2 18 2 8 9 2 18 2c6 0 11 3 14 9 3-6 8-9 14-9 9 0 16 6 16 16 0 11-8 22-30 37Z" fill="#c4161c" stroke="#8d0c12" stroke-width="3"/><path d="M12 17c0-4 3-7 7-7" stroke="#ff8d8d" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
-<p id="hint">دوسي على القلب وافتحي الجواب 💌</p></section>
+<p id="hint">الجواب ده ليكي 💌</p></section>
 
 <style>
 #player{width:min(80vw,320px);margin:50px auto;background:#faf6ee;color:var(--ink);padding:14px 14px 20px;border-radius:6px;box-shadow:0 14px 30px #0007}
@@ -269,6 +269,10 @@ body.locked main{visibility:hidden}
 #env.open .lid{transform:rotateX(180deg);z-index:0}
 #env.open .peek{transform:translateY(-55%);z-index:1}
 #hint{font:400 19px Amiri,serif;margin-top:14px;color:var(--gold)}
+@font-face{font-family:Fav;src:url(fav.woff2) format("woff2");font-display:swap}
+.letter h2{font-family:Fav,Parisienne,cursive;font-size:clamp(22px,6.7vw,31px);white-space:nowrap;direction:ltr}
+.door .knob{top:74%}
+.fav.cover{position:absolute;left:0;right:0;bottom:7%;z-index:4;font:400 clamp(20px,6.4vw,27px)/1.6 Fav,Parisienne,cursive;color:#f7e6c4;white-space:nowrap;pointer-events:none}
 </style>
 <script>
 const $=id=>document.getElementById(id), N=27, pad=i=>String(i).padStart(2,'0');
@@ -305,7 +309,8 @@ STORY.forEach(([type,...d])=>{
  else{const s=el('div','scene finale');s.append(el('p','quote',d[0]));add(s,qo)}
 });
 // letter: words fade in one by one
-let wk=0;document.querySelectorAll('.paper p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w" style="transition-delay:${(.9+wk++*.08).toFixed(2)}s">${w}</span>`).join(' ')});$('env').onclick=()=>{const env=$('env');if(env.classList.contains('open'))return;env.classList.add('open');env.setAttribute('aria-expanded','true');$('hint').style.visibility='hidden';
+let wk=0;document.querySelectorAll('.paper p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w" style="transition-delay:${(.9+wk++*.08).toFixed(2)}s">${w}</span>`).join(' ')});new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!document.body.classList.contains('locked')){o.disconnect();setTimeout(()=>$('env').click(),1600)}}),{threshold:.9}).observe($('env'));
+$('env').onclick=()=>{const env=$('env');if(env.classList.contains('open'))return;env.classList.add('open');env.setAttribute('aria-expanded','true');$('hint').style.visibility='hidden';
  setTimeout(()=>{$('slot').classList.add('out');document.querySelector('.paper.letter').classList.add('on')},1100);
  setTimeout(()=>$('slot').scrollIntoView({behavior:'smooth',block:'start'}),1700)};
 for(let k=0;k<14;k++){const e=document.createElement('i');e.textContent='♥';e.style.cssText=`left:${(k*37)%100}%;font-size:${12+k%4*5}px;animation-duration:${9+k%5*2}s;animation-delay:${-k*1.3}s`;$('hearts').append(e)}
