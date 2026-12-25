@@ -55,6 +55,31 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 #welcome p{font-size:26px;font-weight:800}
 #welcome span{margin-top:40px;font-size:30px;animation:blink 1s infinite alternate}
 </style>
+<style>
+#count{position:fixed;inset:0;z-index:15;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:24px 16px;background:radial-gradient(circle at 50% 20%,#4a1c2e,#0e070a 75%)}
+body.waiting #gate{visibility:hidden}
+#count .year{font:500 clamp(84px,27vw,150px)/1 'Cormorant Garamond',serif;color:#fbefd2;letter-spacing:4px}
+#count .ny{font:500 17px 'Cormorant Garamond',serif;letter-spacing:8px;color:#f4cfc0}
+#count h1{font:700 clamp(30px,9vw,42px) Amiri,serif;color:#fff}
+#clock{display:flex;gap:10px;direction:ltr;border-block:1px solid #f4cfc055;padding:20px 8px}
+#clock div{width:min(19vw,82px)}
+#clock b{display:block;font:500 clamp(30px,10vw,42px)/2 'Cormorant Garamond',serif;font-variant-numeric:lining-nums tabular-nums;background:#e88fa82b;border:1px solid #e88fa866;border-radius:10px;color:#fff}
+#clock small{font:400 15px Amiri,serif;color:#f4cfc0}
+#count p{font:400 19px/1.8 Amiri,serif;margin-top:8px}
+</style>
+<section id="count">
+<div class="year">2027</div><div class="ny" dir="ltr">NEW YEAR</div><h1>العد التنازلي</h1>
+<div id="clock" role="timer"><div><b>00</b><small>يوم</small></div><div><b>00</b><small>ساعة</small></div><div><b>00</b><small>دقيقة</small></div><div><b>00</b><small>ثانية</small></div></div>
+<p>الهدية هتتفتح ليلة 31 ديسمبر الساعة 12</p>
+</section>
+<script>
+(()=>{const open=Date.parse('2027-01-01T00:00:00+02:00'),box=document.getElementById('count'),cells=box.querySelectorAll('b');
+// ?preview=mostafa skips the wait so the page can be checked early
+if(new URLSearchParams(location.search).get('preview')==='mostafa'){box.remove();return}
+let timer;const tick=()=>{const s=Math.ceil((open-Date.now())/1000);if(s<=0){clearInterval(timer);box.remove();document.body.classList.remove('waiting');return}
+ [s/86400,s/3600%24,s/60%60,s%60].forEach((v,i)=>cells[i].textContent=String(Math.floor(v)).padStart(2,'0'))};
+document.body.classList.add('waiting');timer=setInterval(tick,250);tick()})();
+</script>
 <main>
 <section id="welcome"><div class="big">2027</div><p>أهلًا بالسنة الجديدة</p><span>⌄</span></section>
 
