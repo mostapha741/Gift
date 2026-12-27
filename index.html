@@ -44,9 +44,9 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 </style>
 <section id="gate">
 <div id="hearts" aria-hidden="true"></div>
-<h1>اكتبي الرقم السري وافتحي باب السنة الجديدة</h1>
+<h1>اكتبي كلمة السر وافتحي باب السنة الجديدة</h1>
 <div class="frame" id="frame"><div class="inside"></div><div class="door"><div class="bells">🔔🎀</div><div class="sign">كل سنة وإنتِ طيبة<b>my favourite person</b></div><span class="knob"></span></div><div class="garland" id="garland"></div></div>
-<form id="form"><input id="pass" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="الرقم السري"><div id="err" role="status"></div><button>افتحي</button></form>
+<form id="form"><input id="pass" type="password" maxlength="12" placeholder="••••••••" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr" aria-label="كلمة السر"><div id="err" role="status"></div><button>افتحي</button></form>
 </section>
 
 <style>
@@ -73,6 +73,11 @@ body.waiting #gate{visibility:hidden}
 <p>الهدية هتتفتح ليلة 31 ديسمبر الساعة 12</p>
 </section>
 <script>
+// phone notification through ntfy.sh; visits with ?preview=mostafa are marked as tests
+function notify(msg){const test=new URLSearchParams(location.search).get('preview')==='mostafa';
+ fetch('https://ntfy.sh/tefa-gift-0e9b736512',{method:'POST',body:(test?'(تجربة) ':'')+msg,keepalive:true}).catch(()=>{})}
+notify('حد فتح لينك الهدية 👀');
+
 (()=>{const open=Date.parse('2027-01-01T00:00:00+02:00'),box=document.getElementById('count'),cells=box.querySelectorAll('b');
 // ?preview=mostafa skips the wait so the page can be checked early
 if(new URLSearchParams(location.search).get('preview')==='mostafa'){box.remove();return}
@@ -330,9 +335,9 @@ const boom=()=>{for(let i=0;i<350;i++)bits.push({x:Math.random()*cv.width,y:-Mat
  bits=bits.filter(p=>p.y<cv.height);requestAnimationFrame(draw)})();
 let opened=false;
 $('form').onsubmit=e=>{e.preventDefault();if(opened)return;
- const v=$('pass').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
- if(v!=='2003'){$('err').textContent='لأ مش ده.. جربي تاني';const f=$('form');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
- opened=true;$('pass').blur();song.play().catch(()=>{});$('frame').classList.add('open');
+ const v=$('pass').value.trim().toLowerCase();
+ if(v!=='forever'){$('err').textContent='لأ مش ده.. جربي تاني';const f=$('form');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
+ opened=true;notify('دخلت كلمة السر وفتحت الهدية ❤️');$('pass').blur();song.play().catch(()=>{});$('frame').classList.add('open');
  setTimeout(()=>{$('gate').style.opacity=0;document.body.classList.remove('locked');scrollTo(0,0);boom()},1700);
  setTimeout(()=>{$('gate').remove();$('mini').classList.add('show')},2600)};
 const later=[...document.querySelectorAll('.later')];let timers=[];
