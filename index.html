@@ -42,6 +42,12 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
 </style>
+<section id="intro" dir="rtl"><span>♥</span>
+<p>إلى التي تطيب الحياة بقربها،<br>ويأنس قلبي بذكرها،</p>
+<p>إلى التي أحببتُ فيها عمري وما تبقّى منه،<br>وأودعتُ لديها من الأماني ما أرجو أن أحيا طويلاً لأراه يتحقق،</p>
+<p>إليكِ يا حبيبتي أهدي حرفي،<br>يا أحنَّ ما وهبتني الأقدار، ويا أعزَّ ما أستودع الله في مستهلّ كلّ عام.</p>
+<button type="button" id="next">كمّلي ❤️</button></section>
+<script>document.body.classList.add('intro');document.getElementById('next').onclick=()=>{const i=document.getElementById('intro');document.body.classList.remove('intro');i.style.opacity=0;setTimeout(()=>i.remove(),900)}</script>
 <section id="gate">
 <div id="hearts" aria-hidden="true"></div>
 <h1>اكتبي كلمة السر وافتحي باب السنة الجديدة</h1>
@@ -278,6 +284,14 @@ body.locked main{visibility:hidden}
 .letter h2{font-family:Fav,Parisienne,cursive;font-size:clamp(22px,6.7vw,31px);white-space:nowrap;direction:ltr}
 .door .knob{top:74%}
 .fav.cover{position:absolute;left:0;right:0;bottom:7%;z-index:4;font:400 clamp(20px,6.4vw,27px)/1.6 Fav,Parisienne,cursive;color:#f7e6c4;white-space:nowrap;pointer-events:none}
+#intro{position:fixed;inset:0;z-index:12;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:28px 22px;text-align:center;background:radial-gradient(circle at 50% 30%,#4a1c2e,#0e070a 75%);color:#fbefd2;transition:opacity .9s}
+#intro p{font:400 clamp(19px,5.6vw,24px)/2 Amiri,serif;max-width:440px;margin:0;animation:rise 1.4s both}
+#intro p:nth-of-type(2){animation-delay:1.2s}#intro p:nth-of-type(3){animation-delay:2.6s}
+#intro span{color:#e88fa8;font-size:26px}
+#intro button{flex:none;margin-top:8px;animation:rise 1s 4s both}
+body.intro #gate,body.waiting #intro{visibility:hidden}
+body.waiting #intro p,body.waiting #intro button{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 </style>
 <script>
 const $=id=>document.getElementById(id), N=27, pad=i=>String(i).padStart(2,'0');
